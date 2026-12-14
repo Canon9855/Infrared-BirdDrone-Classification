@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the research manuscript and identify the version of the materials used."
 title: "Accuracy, efficiency and synthetic corruption robustness of CPU-constrained infrared bird–drone video classification"
 type: software
-version: 1.1.0
+version: 1.2.0
 repository-code: "https://github.com/Canon9855/Infrared-BirdDrone-Classification"
 authors:
   - family-names: Wang

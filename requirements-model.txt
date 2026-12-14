@@ -1,0 +1,10 @@
+# Dependency inventory, not a cross-platform lockfile.
+# Select the matched torch/torchvision build for the original run; see docs/RUNTIME_CONTRACT.md.
+torch
+torchvision
+opencv-python
+numpy
+scipy
+psutil
+mcos-decoder==0.1.0
+# Optional development-only comparison: ultralytics (not needed for the six formal configurations).

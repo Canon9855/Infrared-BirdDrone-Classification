@@ -1,0 +1,103 @@
+{
+  "conditions": [
+    {
+      "name": "clean",
+      "family": "clean",
+      "severity": "clean",
+      "value": 0.0
+    },
+    {
+      "name": "low_contrast_alpha_0p7",
+      "family": "low_contrast",
+      "severity": "mild",
+      "value": 0.7
+    },
+    {
+      "name": "low_contrast_alpha_0p4",
+      "family": "low_contrast",
+      "severity": "severe",
+      "value": 0.4
+    },
+    {
+      "name": "gaussian_noise_sigma_0p04",
+      "family": "gaussian_noise",
+      "severity": "mild",
+      "value": 0.04
+    },
+    {
+      "name": "gaussian_noise_sigma_0p08",
+      "family": "gaussian_noise",
+      "severity": "severe",
+      "value": 0.08
+    },
+    {
+      "name": "motion_blur_kernel_3",
+      "family": "motion_blur",
+      "severity": "mild",
+      "value": 3
+    },
+    {
+      "name": "motion_blur_kernel_7",
+      "family": "motion_blur",
+      "severity": "severe",
+      "value": 7
+    },
+    {
+      "name": "jpeg_quality_50",
+      "family": "jpeg",
+      "severity": "mild",
+      "value": 50
+    },
+    {
+      "name": "jpeg_quality_25",
+      "family": "jpeg",
+      "severity": "severe",
+      "value": 25
+    },
+    {
+      "name": "target_scale_0p75",
+      "family": "target_scale",
+      "severity": "mild",
+      "value": 0.75
+    },
+    {
+      "name": "target_scale_0p5",
+      "family": "target_scale",
+      "severity": "severe",
+      "value": 0.5
+    }
+  ],
+  "seed_order": [
+    42,
+    3407,
+    2027
+  ],
+  "condition_order": "frozen historical order; each arm model then domain then condition",
+  "batch_size": 8,
+  "corruption_batch_size": 64,
+  "device": "cuda:0 RTX 3060",
+  "input": "frozen 16x1x64x64 target-only",
+  "score": "frozen E4 group-equal and dataset-equal metrics; Argmax, no test selection",
+  "training": {
+    "batch": 16,
+    "epochs_max": 20,
+    "epochs_min": 4,
+    "patience": 4,
+    "optimizer": "AdamW",
+    "loss": "unweighted CE",
+    "lr_encoder": 0.0001,
+    "lr_head": 0.001,
+    "weight_decay": 0.0001,
+    "sampler": "original frozen S0 plan for all seeds",
+    "amp": false,
+    "B1_scheme": "P7 original augmentation seed namespace 42 is kept constant; training seed changes",
+    "B0_scheme": "same no-augmentation architecture, S0, seed, panel ranking and eligibility as matched B1; all three B0 new; originals stay untouched",
+    "reference_for_panel": "constant historical P7 anchor and thresholds for all arms/seeds to retain the original B1 selection; B0/B1 paired on same seed"
+  },
+  "heldout_group_overlap": 0,
+  "roles": {
+    "LAT": 1334,
+    "Multisensor-IR": 517
+  },
+  "projection": "Frozen protocol fields only; not a runnable historical admission receipt."
+}
