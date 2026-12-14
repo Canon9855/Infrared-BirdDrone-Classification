@@ -1,0 +1,5 @@
+name: infrared-birddrone-statistics
+channels:
+  - defaults
+dependencies:
+  - python>=3.9
