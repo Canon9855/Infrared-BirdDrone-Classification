@@ -1,0 +1,12 @@
+{
+  "scope": "Recorded E4 evaluation environment, not a unified training lock file",
+  "receipt_sha256": "89E4C961B0ED67D13800DDAC9B959D6B0C9BE37F16D851F56D0C766083CDE30C",
+  "versions": {
+    "python": "3.13.9",
+    "torch": "2.13.0+cu130",
+    "torchvision": "0.28.0+cu130",
+    "numpy": "2.4.4",
+    "opencv": "4.13.0",
+    "scipy": "1.18.1"
+  }
+}
